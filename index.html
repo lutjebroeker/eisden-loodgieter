@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eisden Installaties – Loodgieter &amp; Verwarming Heerhugowaard</title>
+  <meta name="description" content="Eisden Installaties – uw betrouwbare loodgieter en verwarming installateur in Heerhugowaard. Bel direct: +31 6 41448799." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:   #152441;
+      --orange: #f47c20;
+      --light:  #f8f9fa;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; color: #333; }
+
+    /* ── Topbar ──────────────────────────────── */
+    .topbar {
+      background: var(--navy);
+      color: #aab4c4;
+      font-size: .82rem;
+      padding: .45rem 0;
+    }
+    .topbar a { color: #aab4c4; text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+    .topbar .phone { color: var(--orange); font-weight: 600; }
+
+    /* ── Nav ─────────────────────────────────── */
+    .navbar { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    .navbar-brand .brand-name { font-weight: 800; font-size: 1.25rem; color: var(--navy); }
+    .navbar-brand .brand-sub  { font-size: .7rem; color: var(--orange); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; display: block; margin-top: -4px; }
+    .navbar-brand .dot        { color: var(--orange); }
+    .nav-link { font-weight: 600; color: var(--navy) !important; font-size: .9rem; }
+    .nav-link:hover { color: var(--orange) !important; }
+    .btn-bel {
+      background: var(--orange);
+      color: #fff !important;
+      border-radius: 6px;
+      padding: .45rem 1.1rem !important;
+      font-weight: 700;
+    }
+    .btn-bel:hover { background: #d96d10; }
+
+    /* ── Hero ────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1f3561 100%);
+      color: #fff;
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; }
+    .hero h1 span { color: var(--orange); }
+    .hero p.lead { color: #aab4c4; font-size: 1.05rem; max-width: 480px; }
+    .hero-cta { margin-top: 2rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn-primary-cta {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-primary-cta:hover { background: #d96d10; color: #fff; }
+    .btn-outline-cta {
+      border: 2px solid rgba(255,255,255,.3);
+      color: #fff;
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+    .btn-outline-cta:hover { border-color: #fff; color: #fff; }
+    .hero-stats {
+      margin-top: 3rem;
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stats .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--orange); }
+    .hero-stats .stat-label { font-size: .78rem; color: #aab4c4; }
+
+    /* ── USP strip ───────────────────────────── */
+    .usp-strip {
+      background: var(--orange);
+      color: #fff;
+      padding: .9rem 0;
+    }
+    .usp-strip .usp-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .usp-strip .usp-item i { font-size: 1rem; }
+
+    /* ── Diensten ────────────────────────────── */
+    section { padding: 80px 0; }
+    .section-tag {
+      display: inline-block;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: var(--navy); }
+
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      height: 100%;
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.12);
+      border-top-color: var(--orange);
+    }
+    .service-icon {
+      width: 60px; height: 60px;
+      background: rgba(244,124,32,.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--orange);
+      margin-bottom: 1.2rem;
+    }
+    .service-card h4 { font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+    .service-card p  { color: #666; font-size: .9rem; line-height: 1.65; margin: 0; }
+
+    /* ── Over ons ────────────────────────────── */
+    .about-section { background: var(--light); }
+    .about-img {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,.15);
+    }
+    .about-img img { width: 100%; height: 400px; object-fit: cover; }
+    .check-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+    .check-list li { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: .75rem; font-size: .95rem; }
+    .check-list li i { color: var(--orange); margin-top: 2px; flex-shrink: 0; }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 100px;
+      padding: .4rem 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .rating-badge .stars { color: #f5a623; }
+
+    /* ── Galerij ─────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* ── Contact ─────────────────────────────── */
+    .contact-section { background: var(--navy); color: #fff; }
+    .contact-section .section-title { color: #fff; }
+    .contact-card {
+      background: rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-card .icon {
+      width: 48px; height: 48px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-card h6 { color: #aab4c4; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .2rem; }
+    .contact-card p  { color: #fff; font-weight: 600; margin: 0; font-size: .95rem; }
+    .contact-card a  { color: var(--orange); text-decoration: none; }
+    .contact-card a:hover { color: #ffad5e; }
+    .map-wrapper { border-radius: 12px; overflow: hidden; }
+
+    /* ── Footer ──────────────────────────────── */
+    footer { background: #0d1a30; color: #6b7a90; font-size: .85rem; padding: 1.5rem 0; }
+    footer a { color: #6b7a90; }
+    footer .highlight { color: var(--orange); }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <i class="fas fa-map-marker-alt me-1"></i>
+      Forsythialaan 72, 1702 TD Heerhugowaard
+    </div>
+    <div>
+      <i class="fas fa-clock me-1"></i> Ma–Vr 7:00–18:00
+      &nbsp;|&nbsp;
+      <a href="tel:+31641448799" class="phone"><i class="fas fa-phone me-1"></i>+31 6 414 48799</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="brand-name">Eisden<span class="dot">.</span></span>
+      <span class="brand-sub">Installaties</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#diensten">Diensten</a></li>
+        <li class="nav-item"><a class="nav-link" href="#over">Over ons</a></li>
+        <li class="nav-item"><a class="nav-link" href="#werk">Ons werk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2">
+          <a href="tel:+31641448799" class="nav-link btn-bel">
+            <i class="fas fa-phone me-1"></i> Bel nu
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="hero-badge"><i class="fas fa-check-circle me-1"></i> Erkend installateur</span>
+        <h1>Uw loodgieter &amp;<br /><span>verwarming specialist</span><br />in Heerhugowaard</h1>
+        <p class="lead mt-3">Snel ter plaatse, vakkundig werk en eerlijke prijzen. Van lekkages tot complete CV-installaties — Eisden Installaties regelt het.</p>
+        <div class="hero-cta">
+          <a href="tel:+31641448799" class="btn-primary-cta"><i class="fas fa-phone me-2"></i>Bel direct</a>
+          <a href="#diensten" class="btn-outline-cta">Onze diensten</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-val">4.6<i class="fas fa-star ms-1" style="font-size:1.2rem"></i></div>
+            <div class="stat-label">Google beoordeling</div>
+          </div>
+          <div>
+            <div class="stat-val">15+</div>
+            <div class="stat-label">Jaar ervaring</div>
+          </div>
+          <div>
+            <div class="stat-val">500+</div>
+            <div class="stat-label">Tevreden klanten</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USP Strip -->
+<div class="usp-strip">
+  <div class="container">
+    <div class="row g-3 justify-content-center text-center">
+      <div class="col-6 col-md-3">
+        <div class="usp-item justify-content-center"><i class="fas fa-bolt"></i> Spoedservice 24/7</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="usp-item justify-content-center"><i class="fas fa-shield-alt"></i> Garantie op werk</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="usp-item justify-content-center"><i class="fas fa-euro-sign"></i> Vaste prijzen</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="usp-item justify-content-center"><i class="fas fa-map-marker-alt"></i> Heel Noord-Holland</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Diensten -->
+<section id="diensten">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">Wat wij doen</span>
+      <h2 class="section-title">Onze diensten</h2>
+      <p class="text-muted mt-2" style="max-width:500px;margin:auto">Van klein onderhoud tot complete installaties — wij zorgen dat alles werkt.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-faucet"></i></div>
+          <h4>Loodgieterwerk</h4>
+          <p>Lekkages, verstoppingen, kraanwerk en nieuwbouwinstallaties. Snel en netjes opgelost.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-fire"></i></div>
+          <h4>CV-installatie</h4>
+          <p>Plaatsen, vervangen en onderhouden van cv-ketels en verwarmingssystemen van alle merken.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-thermometer-half"></i></div>
+          <h4>Vloerverwarming</h4>
+          <p>Installatie van vloerverwarmingssystemen voor nieuwbouw en renovatie.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h4>Onderhoud &amp; service</h4>
+          <p>Periodiek onderhoud van uw installaties zodat u nooit voor verrassingen staat.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shower"></i></div>
+          <h4>Badkamer installatie</h4>
+          <p>Complete badkamerinstallaties, van riolering tot warm water en radiatoraansluitingen.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-leaf"></i></div>
+          <h4>Duurzame energie</h4>
+          <p>Aansluiting en installatie van warmtepompen en hybride systemen voor lagere energiekosten.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Over ons -->
+<section id="over" class="about-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="about-img">
+          <img src="images/photo_001.jpg" alt="Eisden Installaties aan het werk" />
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="section-tag">Over ons</span>
+        <h2 class="section-title">Vakmanschap dat u kunt vertrouwen</h2>
+        <p class="text-muted mt-3">J. Eisden is al jaren de vaste installateur voor loodgieters- en verwarmingswerk in Heerhugowaard en omgeving. Persoonlijk contact, geen callcenters — u spreekt altijd direct met de vakman.</p>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i> Erkend en gecertificeerd installatiebedrijf</li>
+          <li><i class="fas fa-check-circle"></i> Werkzaam in heel Noord-Holland</li>
+          <li><i class="fas fa-check-circle"></i> Spoedservice bij lekkages en storingen</li>
+          <li><i class="fas fa-check-circle"></i> Transparante offertes, geen verborgen kosten</li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <a href="tel:+31641448799" class="btn-primary-cta" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;">
+            <i class="fas fa-phone"></i> +31 6 414 48799
+          </a>
+          <span class="rating-badge">
+            <span class="stars">★★★★½</span>
+            <span>4.6 op Google</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ons werk / Galerij -->
+<section id="werk">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Ons werk</h2>
+      <p class="text-muted mt-2">Een greep uit onze projecten.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/photo_001.jpg" alt="Project 1" /></div>
+      <div class="gallery-item"><img src="images/photo_002.jpg" alt="Project 2" /></div>
+      <div class="gallery-item"><img src="images/photo_003.jpg" alt="Project 3" /></div>
+      <div class="gallery-item"><img src="images/photo_004.jpg" alt="Project 4" /></div>
+      <div class="gallery-item"><img src="images/photo_005.jpg" alt="Project 5" /></div>
+      <div class="gallery-item"><img src="images/photo_006.jpg" alt="Project 6" /></div>
+      <div class="gallery-item"><img src="images/photo_007.jpg" alt="Project 7" /></div>
+      <div class="gallery-item"><img src="images/photo_008.jpg" alt="Project 8" /></div>
+      <div class="gallery-item"><img src="images/photo_009.jpg" alt="Project 9" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag" style="color:#ffad5e">Contact</span>
+      <h2 class="section-title">Neem contact op</h2>
+      <p style="color:#aab4c4;max-width:450px;margin:auto">Heeft u een lekkage, storing of wilt u een offerte? Bel direct of stuur een bericht.</p>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-phone text-white"></i></div>
+          <div>
+            <h6>Telefoon</h6>
+            <p><a href="tel:+31641448799">+31 6 414 48799</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-map-marker-alt text-white"></i></div>
+          <div>
+            <h6>Adres</h6>
+            <p>Forsythialaan 72<br />1702 TD Heerhugowaard</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-clock text-white"></i></div>
+          <div>
+            <h6>Openingstijden</h6>
+            <p>Ma–Vr: 07:00–18:00<br />Spoed: 24/7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2445.1!2d4.845!3d52.663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47cf55a69e6ede6b%3A0x38003d756656031 2!2sForsythialaan%2072%2C%201702%20TD%20Heerhugowaard!5e0!3m2!1snl!2snl!4v1680000000000!5m2!1snl!2snl"
+        width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Locatie Eisden Installaties">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>© 2025 <span class="highlight">Eisden Installaties</span> – Heerhugowaard. Alle rechten voorbehouden.</div>
+    <div>KvK Heerhugowaard &nbsp;|&nbsp; <a href="tel:+31641448799">+31 6 414 48799</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
