@@ -194,24 +194,39 @@
     }
     .rating-badge .stars { color: #f5a623; }
 
-    /* ── Galerij ─────────────────────────────── */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 12px;
-    }
-    .gallery-item {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .gallery-item img {
-      width: 100%;
+    /* ── Reviews ─────────────────────────────── */
+    .reviews-section { background: var(--light); }
+    .review-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
       height: 100%;
-      object-fit: cover;
-      transition: transform .3s;
+      position: relative;
     }
-    .gallery-item:hover img { transform: scale(1.06); }
+    .review-card .quote-icon {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: rgba(244,124,32,.15);
+      line-height: 1;
+    }
+    .review-stars { color: #f5a623; font-size: 1rem; margin-bottom: .75rem; }
+    .review-text { font-size: .9rem; color: #555; line-height: 1.7; margin-bottom: 1rem; }
+    .review-author { font-weight: 700; color: var(--navy); font-size: .9rem; }
+    .review-date { font-size: .78rem; color: #999; }
+    .review-source { font-size: .75rem; color: #999; margin-top: .25rem; }
+    .review-source i { color: #4285F4; }
+    .reviews-total {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 2rem;
+      color: #fff;
+      text-align: center;
+    }
+    .reviews-total .big-score { font-size: 3.5rem; font-weight: 800; color: var(--orange); line-height: 1; }
+    .reviews-total .score-label { color: #aab4c4; font-size: .85rem; margin-top: .25rem; }
 
     /* ── Contact ─────────────────────────────── */
     .contact-section { background: var(--navy); color: #fff; }
@@ -277,7 +292,7 @@
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
         <li class="nav-item"><a class="nav-link" href="#diensten">Diensten</a></li>
         <li class="nav-item"><a class="nav-link" href="#over">Over ons</a></li>
-        <li class="nav-item"><a class="nav-link" href="#werk">Ons werk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         <li class="nav-item ms-lg-2">
           <a href="tel:+31641448799" class="nav-link btn-bel">
@@ -401,7 +416,7 @@
     <div class="row align-items-center g-5">
       <div class="col-lg-5">
         <div class="about-img">
-          <img src="images/photo_001.jpg" alt="Eisden Installaties aan het werk" />
+          <img src="https://loodgieters.in/wp-content/uploads/loodgietersbedrijf-001.jpg" alt="Eisden Installaties aan het werk" />
         </div>
       </div>
       <div class="col-lg-7">
@@ -428,24 +443,102 @@
   </div>
 </section>
 
-<!-- Ons werk / Galerij -->
-<section id="werk">
+<!-- Reviews -->
+<section id="reviews" class="reviews-section">
   <div class="container">
     <div class="text-center mb-5">
-      <span class="section-tag">Portfolio</span>
-      <h2 class="section-title">Ons werk</h2>
-      <p class="text-muted mt-2">Een greep uit onze projecten.</p>
+      <span class="section-tag">Wat klanten zeggen</span>
+      <h2 class="section-title">Reviews</h2>
+      <p class="text-muted mt-2" style="max-width:500px;margin:auto">Op basis van 15 beoordelingen van Google en Loodgieters.in.</p>
     </div>
-    <div class="gallery-grid">
-      <div class="gallery-item"><img src="images/photo_001.jpg" alt="Project 1" /></div>
-      <div class="gallery-item"><img src="images/photo_002.jpg" alt="Project 2" /></div>
-      <div class="gallery-item"><img src="images/photo_003.jpg" alt="Project 3" /></div>
-      <div class="gallery-item"><img src="images/photo_004.jpg" alt="Project 4" /></div>
-      <div class="gallery-item"><img src="images/photo_005.jpg" alt="Project 5" /></div>
-      <div class="gallery-item"><img src="images/photo_006.jpg" alt="Project 6" /></div>
-      <div class="gallery-item"><img src="images/photo_007.jpg" alt="Project 7" /></div>
-      <div class="gallery-item"><img src="images/photo_008.jpg" alt="Project 8" /></div>
-      <div class="gallery-item"><img src="images/photo_009.jpg" alt="Project 9" /></div>
+    <div class="row g-4">
+
+      <!-- Score summary -->
+      <div class="col-md-4 col-lg-3">
+        <div class="reviews-total h-100 d-flex flex-column justify-content-center">
+          <div class="big-score">9.4</div>
+          <div class="review-stars mt-2">★★★★★</div>
+          <div class="score-label">Gemiddelde score<br />uit 15 beoordelingen</div>
+          <div class="mt-3" style="font-size:.8rem;color:#aab4c4;">
+            <i class="fab fa-google me-1" style="color:#4285F4"></i> Google &nbsp;·&nbsp;
+            <span style="color:#f47c20">Loodgieters.in</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review cards -->
+      <div class="col-md-8 col-lg-9">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">"Redder in nood. Vanmorgen gebeld en nu is de lekkage al verholpen. Vriendelijk, betrouwbaar en kennis van zaken. Als ik in de toekomst weer een loodgieter nodig heb, weet ik wel wie ik ga bellen."</p>
+              <div class="review-author">Patricia Pijnaker</div>
+              <div class="review-date">augustus 2024</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">"Wat ik prettig vind is dat dit een klein bedrijf is. Dhr Eisden nam zelf de telefoon op. 3 januari 's ochtends gebeld en 's middags kon hij komen. Heeft professioneel werk geleverd en alles netjes achtergelaten."</p>
+              <div class="review-author">Marijke</div>
+              <div class="review-date">januari 2023</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★☆</div>
+              <p class="review-text">"Badkamer deels gerenoveerd met moderne materialen. Prima resultaat: ligbad eruit en prachtige inloopdouche erin. Onvoorziene tegenslagen werden soepel en geheel naar wens opgepakt. Prima vakmensen die netjes werken."</p>
+              <div class="review-author">Rob van Haarlem</div>
+              <div class="review-date">juni 2025</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">"Betrouwbaar, vakkundig en nauwkeurig. Dezelfde dag nog kwam hij langs om een lekkage te achterhalen en dit is gelijk opgelost. Loodgietersbedrijf J. Eisden is flexibel en denkt in oplossingen. Een topper!"</p>
+              <div class="review-author">Suheyla Ates</div>
+              <div class="review-date">oktober 2022</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">"Na 1 belletje in het weekend binnen een uur op de stoep, en na snel onderzoek heel vakkundig dezelfde dag de lekkage in de keuken gemaakt, zodat we daarna relaxed op vakantie konden. Topper!"</p>
+              <div class="review-author">Patrick</div>
+              <div class="review-date">oktober 2022</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <span class="quote-icon">❝</span>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">"Deskundig, grondig, betrouwbaar en vriendelijk. Jaïr is betrokken en gaat net zolang door totdat zijn werk klaar is. Zeer tevreden!"</p>
+              <div class="review-author">Paul vB</div>
+              <div class="review-date">maart 2023</div>
+              <div class="review-source"><i class="fab fa-google"></i> Google review</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
